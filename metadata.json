@@ -1,0 +1,6 @@
+{
+  "name": "Pyramid Villa by AuraStays",
+  "description": "A luxury 4BHK private pool classic A-frame pyramid villa rental website in Lonavala, Maharashtra, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

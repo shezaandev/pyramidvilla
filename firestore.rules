@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email == 'admin@pyramidvilla.com' &&
+             request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    match /gallery/{id}         { allow read: if true; allow write: if isAdmin() && isValidId(id); }
+    match /rooms/{id}           { allow read: if true; allow write: if isAdmin() && isValidId(id); }
+    match /amenities/{id}       { allow read: if true; allow write: if isAdmin() && isValidId(id); }
+    match /testimonials/{id}    { allow read: if true; allow write: if isAdmin() && isValidId(id); }
+    match /siteContent/{id}     { allow read: if true; allow write: if isAdmin() && isValidId(id); }
+    match /blockedDates/{id}    { allow read: if true; allow write: if isAdmin() && isValidId(id); }
+    match /pricing/{id}         { allow read: if true; allow write: if isAdmin() && isValidId(id); }
+    match /addonPricing/{id}    { allow read: if true; allow write: if isAdmin() && isValidId(id); }
+
+    match /inquiries/{id} {
+      allow create: if isValidId(id);
+      allow read, update, delete: if isAdmin() && isValidId(id);
+    }
+
+    match /invoices/{id} {
+      allow read, update, delete: if isAdmin() && isValidId(id);
+      allow create: if isAdmin() && isValidId(id);
+    }
+
+    match /invoiceSettings/{id} {
+      allow read, write: if isAdmin() && isValidId(id);
+    }
+
+    // NEW: Welcome Book Content (public read, admin write)
+    match /welcomeBookContent/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // NEW: Welcome Book Tokens (public read for guest page, admin write)
+    match /welcomeBookTokens/{token} {
+      allow read: if true;
+      allow update: if true; // allows setting viewedAt on first guest view
+      allow create, delete: if isAdmin();
+    }
+  }
+}

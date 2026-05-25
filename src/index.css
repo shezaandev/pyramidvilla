@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Luxury Color Scheme */
+  --color-void: #090705;
+  --color-deep: #160E08;
+  --color-surface: #221409;
+  --color-panel: #2E1C0C;
+  --color-maroon: #7A1C1C;
+  --color-maroon-light: #A82828;
+  --color-brand-amber: #C8860A;
+  --color-brand-amber-soft: #E8A832;
+  --color-crimson: #8B1020;
+  --color-cream: #F0E8D8;
+  --color-cream-muted: #A89880;
+  --color-cream-faint: #5A4A3A;
+  --color-brand-green: #2A4228;
+  --color-pool: #1A6B8A;
+
+  /* Exclusive Typography Sets */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", serif;
+  --font-subheading: "Cormorant Garamond", serif;
+  --font-label: "Cinzel", serif;
+}
+
+/* Base resets & custom smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  background-color: #090705;
+  color: #F0E8D8;
+}
+
+/* Custom interactive animation keyframes */
+
+/* Ken Burns effect for rich imagery */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1.00);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 10s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* WhatsApp pulse ring effect */
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+    box-shadow: 0 0 0 0 rgba(200, 134, 10, 0.7);
+  }
+  70% {
+    transform: scale(1.4);
+    opacity: 0;
+    box-shadow: 0 0 0 15px rgba(200, 134, 10, 0);
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+    box-shadow: 0 0 0 0 rgba(200, 134, 10, 0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Pool shimmer effect */
+@keyframes poolShimmer {
+  0% {
+    top: -100%;
+  }
+  100% {
+    top: 200%;
+  }
+}
+
+.animate-pool-shimmer {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 200, 0) 0%,
+    rgba(255, 255, 200, 0.03) 50%,
+    rgba(255, 255, 200, 0) 100%
+  );
+  animation: poolShimmer 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Subtle wood grain background layer generator (CSS overlay) */
+.wood-grain-overlay {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(46, 28, 12, 0.1) 0px,
+    rgba(46, 28, 12, 0.1) 2px,
+    transparent 2px,
+    transparent 10px
+  ),
+  radial-gradient(
+    circle at 50% 50%,
+    rgba(34, 20, 9, 0.15) 0%,
+    rgba(9, 7, 5, 0.2) 100%
+  );
+}
+
+/* Faint elegant diamond grid texture */
+.diamond-grid-overlay {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(45deg, rgba(200, 134, 10, 0.015) 25%, transparent 25%), 
+    linear-gradient(-45deg, rgba(200, 134, 10, 0.015) 25%, transparent 25%), 
+    linear-gradient(45deg, transparent 75%, rgba(200, 134, 10, 0.015) 75%), 
+    linear-gradient(-45deg, transparent 75%, rgba(200, 134, 10, 0.015) 75%);
+}
+
+/* Custom scrollbar for full brand integration */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090705;
+}
+::-webkit-scrollbar-thumb {
+  background: #2E1C0C;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7A1C1C;
+}
+
+/* Button CTA shimmer keyframes */
+@keyframes buttonShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.hover-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 134, 10, 0.15),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: none;
+}
+
+.hover-shimmer:hover::after {
+  animation: buttonShimmer 1.5s ease-in-out infinite;
+}

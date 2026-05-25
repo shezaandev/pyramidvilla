@@ -1,0 +1,178 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Booking inquiries submitted by customers or modified by admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Guest full name" },
+        "phone": { "type": "string", "description": "Contact number (digits only)" },
+        "checkIn": { "type": "string", "format": "date", "description": "Check-in date (YYYY-MM-DD)" },
+        "checkOut": { "type": "string", "format": "date", "description": "Check-out date (YYYY-MM-DD)" },
+        "guests": { "type": "number", "description": "Number of guests" },
+        "occasion": { "type": "string", "description": "Trip occasion" },
+        "specialRequests": { "type": "string", "description": "Optional requests" },
+        "status": { "type": "string", "enum": ["new", "confirmed", "cancelled", "completed"] },
+        "nights": { "type": "number", "description": "Computed number of nights" },
+        "createdAt": { "type": "string", "description": "ISO date or timestamp" },
+        "updatedAt": { "type": "string", "description": "ISO date or timestamp" }
+      },
+      "required": ["name", "phone", "checkIn", "checkOut", "guests", "status", "nights"]
+    },
+    "BlockedDate": {
+      "title": "BlockedDate",
+      "description": "Dates blocked from booking due to maintenance, owner use, or confirmed stays",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date", "description": "Blocked date (YYYY-MM-DD)" },
+        "reason": { "type": "string", "enum": ["booked", "maintenance", "owner_use"] },
+        "label": { "type": "string", "description": "Optional notes on block" }
+      },
+      "required": ["date", "reason"]
+    },
+    "PricingRule": {
+      "title": "PricingRule",
+      "description": "Rules for calculating pricing of the villa",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["base", "weekend", "peak_season"] },
+        "label": { "type": "string" },
+        "pricePerNight": { "type": "number" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["type", "label", "pricePerNight", "isActive"]
+    },
+    "AddonPricing": {
+      "title": "AddonPricing",
+      "description": "Optional paid add-on services",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "unit": { "type": "string", "enum": ["per_event", "per_person", "per_night"] },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["name", "price", "unit", "isActive"]
+    },
+    "GalleryImage": {
+      "title": "GalleryImage",
+      "description": "Image hosted on Cloudinary shown in the public gallery",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "url": { "type": "string" },
+        "cloudinaryPublicId": { "type": "string" },
+        "caption": { "type": "string" },
+        "category": { "type": "string", "enum": ["Exterior", "Interior", "Pool", "Dining", "Bedroom"] },
+        "order": { "type": "number" },
+        "span": { "type": "string" },
+        "uploadedAt": { "type": "string" }
+      },
+      "required": ["id", "url", "cloudinaryPublicId", "caption", "category", "order"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Details about each of the 4 bedrooms",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "numberName": { "type": "string" },
+        "highlight": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": { "type": "array" },
+        "image": { "type": "string" },
+        "cloudinaryPublicId": { "type": "string" },
+        "isSpecial": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "numberName", "highlight", "description", "tags", "image", "isSpecial", "order"]
+    },
+    "Amenity": {
+      "title": "Amenity",
+      "description": "Villa amenities listed for visitors",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["included", "request", "game"] },
+        "isActive": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "category", "isActive", "order"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Visitor reviews",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "quote": { "type": "string" },
+        "guestName": { "type": "string" },
+        "occasion": { "type": "string" },
+        "stars": { "type": "number" },
+        "isVisible": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "quote", "guestName", "occasion", "stars", "isVisible"]
+    },
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "Main single-document configuration for site texts",
+      "type": "object",
+      "properties": {
+        "heroTagline": { "type": "string" },
+        "heroSubtitle": { "type": "string" },
+        "aboutTitle": { "type": "string" },
+        "aboutBody": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "contactWhatsApp": { "type": "string" },
+        "contactInstagram": { "type": "string" },
+        "foodSchedule": { "type": "array" },
+        "houseRules": { "type": "array" },
+        "attractions": { "type": "array" },
+        "cancellationPolicy": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["heroTagline", "heroSubtitle", "aboutTitle", "aboutBody", "contactWhatsApp"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "Inquiry" },
+      "description": "Booking inquiries"
+    },
+    "/blockedDates/{docId}": {
+      "schema": { "$ref": "BlockedDate" },
+      "description": "Calendar blocked dates"
+    },
+    "/pricing/{docId}": {
+      "schema": { "$ref": "PricingRule" },
+      "description": "Pricing strategies"
+    },
+    "/addonPricing/{docId}": {
+      "schema": { "$ref": "AddonPricing" },
+      "description": "Add-on optional pricing rates"
+    },
+    "/gallery/{docId}": {
+      "schema": { "$ref": "GalleryImage" },
+      "description": "Public photo gallery"
+    },
+    "/rooms/{docId}": {
+      "schema": { "$ref": "Room" },
+      "description": "Rooms configuration"
+    },
+    "/amenities/{docId}": {
+      "schema": { "$ref": "Amenity" },
+      "description": "Amenities config"
+    },
+    "/testimonials/{docId}": {
+      "schema": { "$ref": "Testimonial" },
+      "description": "Testimonials"
+    },
+    "/siteContent/{docId}": {
+      "schema": { "$ref": "SiteContent" },
+      "description": "Static text pages and schedule configuration"
+    }
+  }
+}
